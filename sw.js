@@ -1,6 +1,6 @@
 // Fail PdP: simpan fail app supaya boleh dibuka tanpa internet.
 // Tukar nombor versi setiap kali index.html dikemas kini.
-const CACHE = 'failpdp-v1';
+const CACHE = 'failpdp-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

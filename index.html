@@ -196,7 +196,6 @@ input[type=time],select{width:100%;height:48px;border-radius:14px;border:1px sol
   <h2>Fail saya</h2>
   <div class="grid" id="u-grid"></div>
   <div id="u-belum"></div>
-  <p class="demo" id="demo-note" hidden>Ini data contoh. <button id="demo-clear">Mula dengan app kosong</button></p>
 </section>
 
 <!-- PERANCANGAN -->
@@ -309,15 +308,10 @@ const E=[
  {k:'rpm',n:'RPM',d:'Dokumen RPM',g:'p',ic:'flag'}
 ];
 const KEY='failpdp.v1';
-const DEMO={demo:true,prof:{nama:'Cikgu Aminah',jaw:'Guru Matematik',gred:'DG9',sek:'Nama sekolah cikgu',foto:''},
- links:{dskp:'https://drive.google.com/',rpt:'https://drive.google.com/',rph:'https://drive.google.com/',jadual:'https://drive.google.com/',kelas:'https://drive.google.com/'},
- kelas:[{id:1,nama:'1 Bestari',sub:'Matematik',m:32,link:'https://drive.google.com/'},{id:2,nama:'2 Cemerlang',sub:'Matematik',m:29,link:''},{id:3,nama:'3 Dinamik',sub:'Sains',m:31,link:''}]};
-DEMO.slot=(()=>{const a=[];let i=1;for(let h=1;h<=5;h++)[['07:30','08:30','Matematik','1 Bestari'],['08:30','09:30','Matematik','2 Cemerlang'],['10:00','11:00','Sains','3 Dinamik'],['11:00','12:00','Matematik','1 Bestari']].slice(0,h%2?4:3).forEach(r=>a.push({id:i++,hari:h,mula:r[0],tamat:r[1],sub:r[2],kel:r[3]}));return a})();
-DEMO.minggu='isn';
 const EMPTY={tema:'hijau',demo:false,prof:{nama:'',jaw:'',sek:'',foto:''},links:{},kelas:[],slot:[],minggu:'isn'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S)S=structuredClone(DEMO);
+if(!S)S=structuredClone(EMPTY);
 if(!Array.isArray(S.slot))S.slot=[];if(!S.minggu)S.minggu='isn';if(!S.tema)S.tema='hijau';
 const TC={hijau:'#0F3D2E',pink:'#6A1442',biru:'#0E2D63'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -369,7 +363,6 @@ function render(){
  $('h-pct').textContent=Math.round(done/8*100)+'%';
  $('h-p').textContent=pd+'/5';$('h-k').textContent=kd+'/3';
  $('u-grid').innerHTML=E.map(elCard).join('');
- $('demo-note').hidden=!S.demo;
  // Perancangan
  $('p-n').innerHTML=pd+'<span>/5 lengkap</span>';$('p-bar').style.width=pd/5*100+'%';
  $('p-pills').innerHTML=[['semua','Semua'],['ada','Ada link'],['belum','Belum']].map(([v,l])=>`<button class="pill ${pf==v?'on':''}" data-pf="${v}">${l}</button>`).join('');
@@ -537,7 +530,6 @@ document.addEventListener('click',e=>{
 $('k-add').addEventListener('click',()=>editKelas(0));
 $('j-add').addEventListener('click',()=>editSlot(0));
 $('pr-edit').addEventListener('click',editProf);
-$('demo-clear').addEventListener('click',()=>{S=structuredClone(EMPTY);save();render();toast('App kosong. Mula isi profil.')});
 $('pr-foto').addEventListener('click',()=>$('pr-file').click());
 $('pr-file').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
