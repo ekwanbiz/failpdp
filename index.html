@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fail PdP</title>
+<meta name="claude:search" content="Prototaip app telefon Fail PdP untuk guru: satu tempat untuk simpan pautan folder Google Drive bagi DSKP, RPT, RPH, Kelas, Hasil Kerja, Pentaksiran dan RPM, serta jadual waktu mengajar dengan slot yang boleh ditambah. Ada lima tab (Utama, Perancangan, Kelas, Profil, Tetapan), kad hijau hutan dengan aksen hijau limau dan bar navigasi hitam terapung. Serupa papan pemuka fail meja guru atau pelancar dokumen.">
+<meta name="description" content="Fail PdP guru dalam satu skrin. Simpan pautan folder Google Drive DSKP, RPT, RPH, Jadual, Kelas, Hasil Kerja, Pentaksiran dan RPM.">
+<meta name="theme-color" content="#0F3D2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fail PdP">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6F4,#0B0F0D);--card:light-dark(#FFFFFF,#151B18);--ink:light-dark(#111412,#EEF2EF);
+--mut:light-dark(#7A817C,#8C958F);--line:light-dark(#E7E9E5,#232B27);--soft:light-dark(#EEF0EC,#1C2420);
+--forest:#0F3D2E;--forest2:#164D3A;--lime:#C6F432;--tint:#A9C3B8;--tint2:#DCEBE4;--track:#1E5A45;--okc:light-dark(#2E7D4F,#8FD6A8);--nav:#111412;--warn:light-dark(#B45309,#F5A524)}
+body.t-pink{--forest:#6A1442;--forest2:#811D53;--lime:#FFB8D9;--tint:#E8B4CD;--tint2:#F8DCEA;--track:#8F2A60;--okc:light-dark(#A3245F,#FFB8D9)}
+body.t-biru{--forest:#0E2D63;--forest2:#173C7A;--lime:#7FE0FF;--tint:#A8BEE6;--tint2:#D9E5FA;--track:#22498C;--okc:light-dark(#1F57B8,#7FE0FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:10px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
+.view{display:none;animation:in .22s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 20px}
+.top h1{font-size:26px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.top p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.top .grow{flex:1}
+.top p.sek{display:flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;margin-top:3px}
+.top p.sek svg{width:15px;height:15px;color:var(--mut)}
+.top p.sek.no{color:var(--mut);font-weight:500;cursor:pointer;text-decoration:underline}
+.av{width:44px;height:44px;border-radius:50%;background:var(--forest) center/cover;display:grid;place-items:center;color:var(--lime);font-weight:700;flex:none}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);flex:none}
+.rb.lime{background:var(--lime);border-color:var(--lime);color:#111}
+
+.hero{background:var(--forest);color:#fff;border-radius:24px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.hero small{color:var(--tint);font-size:13px}
+.hero .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:6px 0 4px}
+.hero .big span{font-size:18px;color:var(--tint);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.chip{background:var(--forest2);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--tint2)}
+.chip b{color:var(--lime);font-weight:700}
+.ring{width:92px;height:92px}
+
+h2{font-size:17px;margin:26px 0 12px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-size:13px;color:var(--mut);font-weight:500}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.el{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left;min-height:132px;transition:transform .15s}
+.el:active{transform:scale(.98)}
+.el .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.el.ok .ic{background:var(--forest);color:var(--lime)}
+.el b{font-size:16px;display:block;line-height:1.2}
+.el span{font-size:12.5px;color:var(--mut)}
+.el .st{margin-top:auto;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.el.ok .st{color:var(--okc)}
+.el.no{background:transparent;border-style:dashed}
+.el.no .st{color:var(--mut)}
+
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);flex:none}
+.row.ok .ic{background:var(--forest);color:var(--lime)}
+.row .tx{flex:1}
+.row .tx b{display:block;font-size:15px}
+.row .tx span{font-size:12.5px;color:var(--mut)}
+.btn{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.dark{background:var(--nav);color:#fff}
+:root[data-theme=dark] .btn.dark{background:#EEF2EF;color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.dark{background:#EEF2EF;color:#111}}
+.btn.lime{background:var(--lime);color:#111}
+.btn.ghost{background:var(--soft)}
+.btn.big{height:48px;padding:0 20px;font-size:15px;justify-content:center;width:100%}
+.btn.red{background:light-dark(#FDECEC,#3A1616);color:light-dark(#B42318,#F59B93)}
+.ed{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:0 18px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
+.pill.on{background:var(--forest);border-color:var(--forest);color:#fff}
+
+.prog{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--lime);border-radius:9px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.summary .n{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.summary .n span{font-size:15px;color:var(--mut);font-weight:600}
+.summary p{margin:4px 0 0;color:var(--mut);font-size:13px}
+
+.cls{display:grid;gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.cc .tag{width:52px;height:52px;border-radius:16px;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:18px}
+.cc b{font-size:16px;display:block}
+.cc span{font-size:12.5px;color:var(--mut)}
+.cc .acts{grid-column:1/-1;display:flex;gap:8px}
+.cc .acts .btn{flex:1;justify-content:center}
+.empty{text-align:center;color:var(--mut);padding:28px 12px;border:1px dashed var(--line);border-radius:20px}
+
+.prof{background:var(--forest);color:#fff;border-radius:24px;padding:24px 20px;text-align:center}
+.prof .ph{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:var(--forest2) center/cover;border:3px solid var(--lime);display:grid;place-items:center;font-size:32px;font-weight:800;color:var(--lime)}
+.prof h3{margin:0;font-size:21px}
+.prof p{margin:2px 0 0;color:var(--tint);font-size:13.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fact span{font-size:12.5px;color:var(--mut);display:block}
+.fact b{font-size:20px;font-weight:800}
+
+.set .row{cursor:pointer}
+.set .row .ic{background:var(--soft);color:var(--ink)}
+.chev{color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);margin:10px 4px 0}
+
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:var(--nav);border-radius:999px;padding:6px;display:flex;gap:2px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+nav a{width:56px;height:48px;border-radius:999px;display:grid;place-items:center;color:#8E968F;transition:background .2s,color .2s}
+nav a.on{background:#fff;color:#111}
+nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease;max-height:90dvh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+.sheet h3{margin:0 0 4px;font-size:19px}
+.sheet p.sub{margin:0 0 16px;color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=url],input[type=number]{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+input:focus{outline:2px solid var(--lime);border-color:transparent}
+.err{color:light-dark(#B42318,#F59B93);font-size:12.5px;margin-top:6px;min-height:1em}
+.sheet .acts{display:grid;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--lime);color:#111;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:40;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0}
+.slot time{font-weight:700;font-size:14px;line-height:1.25}
+.slot time small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.slot b{display:block;font-size:15px}
+.slot span{font-size:12.5px;color:var(--mut)}
+.slot.now{background:var(--forest);color:#fff;border-radius:16px;padding:12px;margin:4px -6px;border:0}
+.slot.now span,.slot.now time small{color:var(--tint)}
+.slot.now+.slot{border-top:0}
+.badge{font-size:11px;font-weight:800;background:var(--lime);color:#111;border-radius:999px;padding:3px 8px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.days button{height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.days button.on{background:var(--forest);border-color:var(--forest);color:var(--lime)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:4px;border-radius:14px}
+.seg button{height:40px;border-radius:11px;font-weight:600;font-size:13.5px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+input[type=time],select{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tema{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tema button{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;display:grid;justify-items:center;gap:8px;font-weight:600;font-size:13.5px}
+.tema i{width:44px;height:44px;border-radius:50%;display:grid;place-items:end;padding:4px}
+.tema i b{width:16px;height:16px;border-radius:50%;border:2px solid var(--card)}
+.tema button.on{border:2px solid var(--ink);padding:11px 7px}
+.demo{font-size:12px;color:var(--mut);text-align:center;margin:18px 0 0}
+.demo button{color:var(--ink);font-weight:700;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- UTAMA -->
+<section class="view" id="v-utama">
+  <div class="top">
+    <div class="av" id="u-av"></div>
+    <div class="grow"><p id="u-hai">Selamat pagi</p><h1 style="font-size:19px" id="u-nama">Cikgu</h1><p class="sek" id="u-sek"></p></div>
+    <a class="rb" href="#tetapan" aria-label="Tetapan"><svg class="i"><use href="#i-set"/></svg></a>
+  </div>
+  <div class="hero">
+    <div>
+      <small>Fail PdP lengkap</small>
+      <div class="big" id="h-n">0<span>/8</span></div>
+      <small id="h-sub">Tampal link Drive untuk mula</small>
+    </div>
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" style="stroke:var(--track)" stroke-width="12" fill="none"/><circle id="h-ring" cx="50" cy="50" r="40" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)" style="stroke:var(--lime);transition:stroke-dashoffset .5s"/><text id="h-pct" x="50" y="56" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">0%</text></svg>
+    <div class="chips"><span class="chip">Perancangan <b id="h-p">0/5</b></span><span class="chip">Kelas <b id="h-k">0/3</b></span></div>
+  </div>
+  <h2>Kelas hari ini <small id="u-tarikh"></small></h2>
+  <div class="list" id="u-today"></div>
+  <h2>Fail saya</h2>
+  <div class="grid" id="u-grid"></div>
+  <div id="u-belum"></div>
+  <p class="demo" id="demo-note" hidden>Ini data contoh. <button id="demo-clear">Mula dengan app kosong</button></p>
+</section>
+
+<!-- PERANCANGAN -->
+<section class="view" id="v-perancangan">
+  <div class="top"><div class="grow"><h1>Perancangan</h1><p>Dokumen rancangan mengajar</p></div></div>
+  <div class="summary"><div class="n" id="p-n">0<span>/5 lengkap</span></div><div class="prog"><i id="p-bar" style="width:0"></i></div></div>
+  <div class="pills" id="p-pills"></div>
+  <div class="list" id="p-list"></div>
+  <h2 id="jadual">Jadual waktu <button class="btn lime" id="j-add"><svg class="i"><use href="#i-plus"/></svg>Slot</button></h2>
+  <div class="days" id="j-days"></div>
+  <div class="list" id="j-list"></div>
+</section>
+
+<!-- KELAS -->
+<section class="view" id="v-kelas">
+  <div class="top"><div class="grow"><h1>Kelas</h1><p id="k-sub">Kelas yang cikgu ajar</p></div><button class="rb lime" id="k-add" aria-label="Tambah kelas"><svg class="i"><use href="#i-plus"/></svg></button></div>
+  <div class="list" id="k-files" style="margin-bottom:22px"></div>
+  <div class="pills" id="k-pills"></div>
+  <div class="cls" id="k-list"></div>
+</section>
+
+<!-- PROFIL -->
+<section class="view" id="v-profil">
+  <div class="top"><div class="grow"><h1>Profil</h1></div><button class="rb" id="pr-edit" aria-label="Edit profil"><svg class="i"><use href="#i-pen"/></svg></button></div>
+  <div class="prof">
+    <div class="ph" id="pr-ph"></div>
+    <h3 id="pr-nama"></h3>
+    <p id="pr-jaw"></p>
+    <p id="pr-sek"></p>
+  </div>
+  <div class="facts">
+    <div class="fact"><span>Fail lengkap</span><b id="pr-f">0/8</b></div>
+    <div class="fact"><span>Kelas diajar</span><b id="pr-k">0</b></div>
+    <div class="fact"><span>Jumlah murid</span><b id="pr-m">0</b></div>
+    <div class="fact"><span>Subjek</span><b id="pr-s" style="font-size:15px">-</b></div>
+  </div>
+  <input type="file" id="pr-file" accept="image/*" hidden>
+  <button class="btn ghost big" style="margin-top:12px" id="pr-foto"><svg class="i"><use href="#i-cam"/></svg>Tukar foto</button>
+</section>
+
+<!-- TETAPAN -->
+<section class="view" id="v-tetapan">
+  <div class="top"><div class="grow"><h1>Tetapan</h1><p>Profil, warna, link Drive dan data</p></div></div>
+  <div class="list set">
+    <div class="row" data-go="profil-edit"><div class="ic"><svg class="i"><use href="#i-user"/></svg></div><div class="tx"><b>Edit profil</b><span>Nama, jawatan, gred, sekolah</span></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="row" data-go="links"><div class="ic"><svg class="i"><use href="#i-link"/></svg></div><div class="tx"><b>Link Google Drive</b><span id="t-links">0 daripada 8 ada link</span></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="row" data-go="copy"><div class="ic"><svg class="i"><use href="#i-copy"/></svg></div><div class="tx"><b>Salin senarai link</b><span>Untuk hantar kepada penyelia</span></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+  <h2>Warna app</h2>
+  <div class="tema" id="t-tema"><button data-tema="hijau"><i style="background:#0F3D2E"><b style="background:#C6F432"></b></i>Hijau</button><button data-tema="pink"><i style="background:#6A1442"><b style="background:#FFB8D9"></b></i>Pink</button><button data-tema="biru"><i style="background:#0E2D63"><b style="background:#7FE0FF"></b></i>Biru</button></div>
+  <h2>Hari sekolah</h2>
+  <div class="seg" id="t-minggu"><button data-w="isn">Isnin – Jumaat</button><button data-w="ahd">Ahad – Khamis</button></div>
+  <p class="note">Pilih Ahad – Khamis untuk Kedah, Kelantan dan Terengganu.</p>
+  <h2>Data</h2>
+  <div class="list set">
+    <div class="row" data-go="backup"><div class="ic"><svg class="i"><use href="#i-save"/></svg></div><div class="tx"><b>Sandaran data</b><span>Salin atau pulihkan semua tetapan</span></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="row" data-go="reset"><div class="ic"><svg class="i"><use href="#i-trash"/></svg></div><div class="tx"><b>Padam semua data</b><span>Kosongkan app dalam telefon ini</span></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+  <p class="note">Semua data disimpan dalam telefon cikgu sahaja. Fail sebenar kekal dalam Google Drive cikgu.</p>
+</section>
+</div>
+
+<nav aria-label="Tab utama">
+  <a href="#utama" data-t="utama"><svg class="i"><use href="#i-home"/></svg><span>Utama</span></a>
+  <a href="#perancangan" data-t="perancangan"><svg class="i"><use href="#i-plan"/></svg><span>Perancangan</span></a>
+  <a href="#kelas" data-t="kelas"><svg class="i"><use href="#i-users"/></svg><span>Kelas</span></a>
+  <a href="#profil" data-t="profil"><svg class="i"><use href="#i-user"/></svg><span>Profil</span></a>
+  <a href="#tetapan" data-t="tetapan"><svg class="i"><use href="#i-set"/></svg><span>Tetapan</span></a>
+</nav>
+
+<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.2 2.5 3.5 5.2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M7 14h4M7 17h7"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-9"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 10.5v.01"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+</svg>
+
+<script>
+{
+const E=[
+ {k:'dskp',n:'DSKP',d:'Dokumen standard',g:'p',ic:'book'},
+ {k:'rpt',n:'RPT',d:'Rancangan tahunan',g:'p',ic:'cal'},
+ {k:'rph',n:'RPH',d:'Rancangan harian',g:'p',ic:'note'},
+ {k:'jadual',n:'Jadual',d:'Jadual waktu mengajar',g:'p',ic:'clock',j:1},
+ {k:'kelas',n:'Kelas',d:'Senarai murid',g:'k',ic:'users'},
+ {k:'hasil',n:'Hasil Kerja',d:'Bukti kerja murid',g:'k',ic:'folder'},
+ {k:'pent',n:'Pentaksiran',d:'Rekod PBD dan ujian',g:'k',ic:'chart'},
+ {k:'rpm',n:'RPM',d:'Dokumen RPM',g:'p',ic:'flag'}
+];
+const KEY='failpdp.v1';
+const DEMO={demo:true,prof:{nama:'Cikgu Aminah',jaw:'Guru Matematik',gred:'DG9',sek:'Nama sekolah cikgu',foto:''},
+ links:{dskp:'https://drive.google.com/',rpt:'https://drive.google.com/',rph:'https://drive.google.com/',jadual:'https://drive.google.com/',kelas:'https://drive.google.com/'},
+ kelas:[{id:1,nama:'1 Bestari',sub:'Matematik',m:32,link:'https://drive.google.com/'},{id:2,nama:'2 Cemerlang',sub:'Matematik',m:29,link:''},{id:3,nama:'3 Dinamik',sub:'Sains',m:31,link:''}]};
+DEMO.slot=(()=>{const a=[];let i=1;for(let h=1;h<=5;h++)[['07:30','08:30','Matematik','1 Bestari'],['08:30','09:30','Matematik','2 Cemerlang'],['10:00','11:00','Sains','3 Dinamik'],['11:00','12:00','Matematik','1 Bestari']].slice(0,h%2?4:3).forEach(r=>a.push({id:i++,hari:h,mula:r[0],tamat:r[1],sub:r[2],kel:r[3]}));return a})();
+DEMO.minggu='isn';
+const EMPTY={tema:'hijau',demo:false,prof:{nama:'',jaw:'',sek:'',foto:''},links:{},kelas:[],slot:[],minggu:'isn'};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=structuredClone(DEMO);
+if(!Array.isArray(S.slot))S.slot=[];if(!S.minggu)S.minggu='isn';if(!S.tema)S.tema='hijau';
+const TC={hijau:'#0F3D2E',pink:'#6A1442',biru:'#0E2D63'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const has=k=>k=='jadual'?S.slot.length>0:!!S.links[k];
+const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],PEN=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+const SEK=()=>S.minggu=='ahd'?[0,1,2,3,4]:[1,2,3,4,5];
+const mn=t=>{const[a,b]=t.split(':');return a*60+ +b};
+const jam=t=>{let[a,b]=t.split(':');a=+a;return (a%12||12)+':'+b+(a<12?' pg':a<19?' ptg':' mlm')};
+const susun=h=>S.slot.filter(s=>s.hari==h).sort((a,b)=>mn(a.mula)-mn(b.mula));
+let hp=SEK().includes(new Date().getDay())?new Date().getDay():SEK()[0];
+function slotRow(s,edit){const d=new Date(),n=d.getHours()*60+d.getMinutes(),now=s.hari==d.getDay()&&n>=mn(s.mula)&&n<mn(s.tamat);
+ return `<div class="slot ${now?'now':''}"><time>${jam(s.mula)}<small>${jam(s.tamat)}</small></time><div><b>${esc(s.sub)}</b><span>${esc(s.kel)}</span></div>${now?'<span class="badge">Sekarang</span>':edit?`<button class="ed" data-sedit="${s.id}" aria-label="Edit slot ${esc(s.sub)}">${ico('pen')}</button>`:''}</div>`}
+const ini=n=>(n||'C').replace(/^(cikgu|cg\.?|pn\.?|en\.?|tn\.?)\s+/i,'').trim().charAt(0).toUpperCase()||'C';
+let pf='semua',kf='Semua';
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function elCard(x){
+ const ok=has(x.k);
+ if(x.j)return `<a class="el ${ok?'ok':'no'}" href="#perancangan" data-goj><div class="ic">${ico(x.ic)}</div><div><b>${x.n}</b><span>${x.d}</span></div><div class="st">${ok?ico('check')+S.slot.length+' slot':ico('plus')+'Tambah slot'}</div></a>`;
+ const inner=`<div class="ic">${ico(x.ic)}</div><div><b>${x.n}</b><span>${x.d}</span></div><div class="st">${ok?ico('check')+'Buka folder':ico('plus')+'Tambah link'}</div>`;
+ return ok?`<a class="el ok" href="${esc(S.links[x.k])}" target="_blank" rel="noopener">${inner}</a>`
+          :`<button class="el no" data-edit="${x.k}">${inner}</button>`;
+}
+function elRow(x){
+ const ok=has(x.k);
+ return `<div class="row ${ok?'ok':''}"><div class="ic">${ico(x.ic)}</div><div class="tx"><b>${x.n}</b><span>${ok?'Link disimpan':x.d}</span></div>`+
+  (ok?`<button class="ed" data-edit="${x.k}" aria-label="Edit link ${x.n}">${ico('pen')}</button><a class="btn dark" href="${esc(S.links[x.k])}" target="_blank" rel="noopener">Buka</a>`
+     :`<button class="btn lime" data-edit="${x.k}">${ico('plus')}Link</button>`)+`</div>`;
+}
+
+function render(){
+ const done=E.filter(x=>has(x.k)).length, P=E.filter(x=>x.g=='p'), K=E.filter(x=>x.g=='k');
+ const pd=P.filter(x=>has(x.k)).length, kd=K.filter(x=>has(x.k)).length;
+ const p=S.prof, nm=p.nama||'Cikgu';
+ // Utama
+ const h=new Date().getHours();
+ $('u-hai').textContent=h<12?'Selamat pagi':h<15?'Selamat tengah hari':h<19?'Selamat petang':'Selamat malam';
+ $('u-nama').textContent=nm;
+ const us=$('u-sek');us.innerHTML=ico('school')+'<span></span>';us.lastChild.textContent=p.sek||'Tambah nama sekolah';us.classList.toggle('no',!p.sek);us.onclick=p.sek?null:editProf;
+ for(const id of['u-av','pr-ph']){const a=$(id);a.style.backgroundImage=p.foto?`url("${p.foto}")`:'';a.textContent=p.foto?'':ini(nm)}
+ $('u-tarikh').textContent=new Date().toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'short'});
+ $('h-n').innerHTML=done+'<span>/8</span>';
+ $('h-sub').textContent=done==8?'Semua fail sudah ada link':`${8-done} lagi belum ada link`;
+ $('h-ring').style.strokeDashoffset=251.3*(1-done/8);
+ $('h-pct').textContent=Math.round(done/8*100)+'%';
+ $('h-p').textContent=pd+'/5';$('h-k').textContent=kd+'/3';
+ $('u-grid').innerHTML=E.map(elCard).join('');
+ $('demo-note').hidden=!S.demo;
+ // Perancangan
+ $('p-n').innerHTML=pd+'<span>/5 lengkap</span>';$('p-bar').style.width=pd/5*100+'%';
+ $('p-pills').innerHTML=[['semua','Semua'],['ada','Ada link'],['belum','Belum']].map(([v,l])=>`<button class="pill ${pf==v?'on':''}" data-pf="${v}">${l}</button>`).join('');
+ const pl=P.filter(x=>!x.j&&(pf=='semua'||(pf=='ada')==has(x.k)));
+ $('p-list').innerHTML=pl.length?pl.map(elRow).join(''):`<p class="empty" style="border:0">${pf=='ada'?'Belum ada dokumen yang dipautkan.':'Semua dokumen sudah ada link.'}</p>`;
+ // Kelas
+ $('k-files').innerHTML=K.map(elRow).join('');
+ const subs=['Semua',...new Set(S.kelas.map(c=>c.sub).filter(Boolean))];
+ if(!subs.includes(kf))kf='Semua';
+ $('k-pills').innerHTML=S.kelas.length?subs.map(s=>`<button class="pill ${kf==s?'on':''}" data-kf="${esc(s)}">${esc(s)}</button>`).join(''):'';
+ const kl=S.kelas.filter(c=>kf=='Semua'||c.sub==kf);
+ const murid=S.kelas.reduce((a,c)=>a+(+c.m||0),0);
+ $('k-sub').textContent=S.kelas.length?`${S.kelas.length} kelas · ${murid} murid`:'Kelas yang cikgu ajar';
+ $('k-list').innerHTML=kl.length?kl.map(c=>`<div class="cc"><div class="tag">${esc(String(c.nama).charAt(0))}</div><div><b>${esc(c.nama)}</b><span>${esc(c.sub||'Tiada subjek')} · ${+c.m||0} murid</span></div><button class="ed" data-kedit="${c.id}" aria-label="Edit ${esc(c.nama)}">${ico('pen')}</button><div class="acts">${c.link?`<a class="btn dark" href="${esc(c.link)}" target="_blank" rel="noopener">${ico('out')}Folder kelas</a>`:`<button class="btn ghost" data-kedit="${c.id}">${ico('plus')}Tambah link folder</button>`}</div></div>`).join('')
+  :`<div class="empty">Belum ada kelas. Tekan butang + untuk tambah kelas pertama.</div>`;
+ // Profil
+ $('pr-nama').textContent=nm;$('pr-jaw').textContent=[p.jaw,p.gred].filter(Boolean).join(' · ')||'Jawatan belum diisi';$('pr-sek').textContent=p.sek||'Sekolah belum diisi';
+ $('pr-f').textContent=done+'/8';$('pr-k').textContent=S.kelas.length;$('pr-m').textContent=murid;
+ $('pr-s').textContent=[...new Set(S.kelas.map(c=>c.sub).filter(Boolean))].join(', ')||'-';
+ // Jadual
+ const td=new Date().getDay(),tl=susun(td);
+ $('u-today').innerHTML=tl.length?tl.map(s=>slotRow(s,false)).join(''):`<p class="empty" style="border:0;padding:18px 8px">${SEK().includes(td)?'Tiada kelas dalam jadual hari ini.':'Hari ini cuti. Selamat berehat, cikgu.'} <a href="#perancangan" data-goj style="color:var(--ink);font-weight:700;text-decoration:underline">Urus jadual</a></p>`;
+ if(!SEK().includes(hp))hp=SEK()[0];
+ $('j-days').innerHTML=SEK().map(d=>`<button data-hp="${d}" class="${d==hp?'on':''}" aria-pressed="${d==hp}">${PEN[d]}</button>`).join('');
+ const jl=susun(hp);
+ $('j-list').innerHTML=jl.length?jl.map(s=>slotRow(s,true)).join(''):`<p class="empty" style="border:0;padding:18px 8px">Belum ada slot untuk ${HARI[hp]}.</p>`;
+ // Tema
+ document.body.className=S.tema=='hijau'?'':'t-'+S.tema;
+ document.querySelector('meta[name=theme-color]').content=TC[S.tema]||TC.hijau;
+ document.querySelectorAll('#t-tema button').forEach(b=>{b.classList.toggle('on',b.dataset.tema==S.tema);b.setAttribute('aria-pressed',b.dataset.tema==S.tema)});
+ // Tetapan
+ $('t-links').textContent=`${E.filter(x=>!x.j&&has(x.k)).length} daripada 7 ada link`;
+ document.querySelectorAll('#t-minggu button').forEach(b=>{b.classList.toggle('on',b.dataset.w==S.minggu);b.setAttribute('aria-pressed',b.dataset.w==S.minggu)});
+}
+
+/* ---- tab routing ---- */
+const TABS=['utama','perancangan','kelas','profil','tetapan'];
+function route(){
+ const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'utama';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+t));
+ document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('on',a.dataset.t==t);a.toggleAttribute('aria-current',a.dataset.t==t)});
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---- sheet ---- */
+const scrim=$('scrim'),sheet=$('sheet');
+function open(html,onReady){sheet.innerHTML='<div class="grab"></div>'+html;scrim.classList.add('on');onReady&&onReady();const f=sheet.querySelector('input:not([type=file])');f&&setTimeout(()=>f.focus(),120)}
+function close(){scrim.classList.remove('on')}
+scrim.addEventListener('click',e=>{if(e.target==scrim||e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+const okUrl=u=>/^https:\/\/\S+\.\S+/.test(u);
+
+function editLink(k){
+ const x=E.find(e=>e.k==k);
+ open(`<h3>Link ${x.n}</h3><p class="sub">${x.d}. Tampal link folder Google Drive. Pastikan akses folder "Sesiapa yang ada pautan" jika penyelia perlu buka.</p>
+ <form id="f"><label for="f-url">Link folder</label><input type="url" id="f-url" inputmode="url" placeholder="https://drive.google.com/drive/folders/..." value="${esc(S.links[k]||'')}"><div class="err" id="f-err"></div>
+ <div class="acts"><button class="btn lime big" type="submit">Simpan</button>${S.links[k]?'<button class="btn red big" type="button" id="f-del">Buang link</button>':''}<button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('f').addEventListener('submit',e=>{e.preventDefault();const u=$('f-url').value.trim();
+   if(!okUrl(u)){$('f-err').textContent='Link mesti bermula dengan https:// (salin dari butang Kongsi di Google Drive).';return}
+   S.links[k]=u;save();render();close();toast(x.n+' disimpan')});
+  $('f-del')?.addEventListener('click',()=>{delete S.links[k];save();render();close();toast('Link '+x.n+' dibuang')});
+ });
+}
+function editKelas(id){
+ const c=S.kelas.find(c=>c.id==id)||{nama:'',sub:'',m:'',link:''};
+ open(`<h3>${id?'Edit kelas':'Tambah kelas'}</h3><p class="sub">Contoh: 1 Bestari, Matematik, 32 murid.</p>
+ <form id="f"><label for="k-n">Nama kelas</label><input type="text" id="k-n" value="${esc(c.nama)}" placeholder="1 Bestari">
+ <label for="k-s">Subjek</label><input type="text" id="k-s" value="${esc(c.sub)}" placeholder="Matematik">
+ <label for="k-m">Bilangan murid</label><input type="number" id="k-m" inputmode="numeric" min="0" max="80" value="${esc(c.m)}" placeholder="32">
+ <label for="k-l">Link folder kelas (pilihan)</label><input type="url" id="k-l" inputmode="url" value="${esc(c.link)}" placeholder="https://drive.google.com/...">
+ <div class="err" id="f-err"></div>
+ <div class="acts"><button class="btn lime big" type="submit">Simpan</button>${id?'<button class="btn red big" type="button" id="k-del">Padam kelas</button>':''}<button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('f').addEventListener('submit',e=>{e.preventDefault();
+   const n=$('k-n').value.trim(),l=$('k-l').value.trim();
+   if(!n){$('f-err').textContent='Isi nama kelas dahulu.';return}
+   if(l&&!okUrl(l)){$('f-err').textContent='Link mesti bermula dengan https://';return}
+   const v={id:id||Date.now(),nama:n,sub:$('k-s').value.trim(),m:Math.max(0,parseInt($('k-m').value)||0),link:l};
+   if(id)S.kelas[S.kelas.findIndex(x=>x.id==id)]=v;else S.kelas.push(v);
+   save();render();close();toast(n+' disimpan')});
+  $('k-del')?.addEventListener('click',()=>{S.kelas=S.kelas.filter(x=>x.id!=id);save();render();close();toast('Kelas dipadam')});
+ });
+}
+function editProf(){
+ const p=S.prof;
+ open(`<h3>Edit profil</h3><p class="sub">Dipaparkan di Utama dan Profil.</p>
+ <form id="f"><label for="pf-n">Nama</label><input type="text" id="pf-n" value="${esc(p.nama)}" placeholder="Cikgu Aminah">
+ <label for="pf-j">Jawatan</label><input type="text" id="pf-j" value="${esc(p.jaw)}" placeholder="Guru Bahasa Melayu">
+ <label for="pf-g">Gred</label><input type="text" id="pf-g" list="dl-gred" value="${esc(p.gred||'')}" placeholder="DG9"><datalist id="dl-gred">${['DG9','DG10','DG12','DG13','DG14'].map(g=>`<option value="${g}">`).join('')}</datalist>
+ <label for="pf-s">Nama sekolah</label><input type="text" id="pf-s" value="${esc(p.sek)}" placeholder="Nama sekolah">
+ <div class="acts"><button class="btn lime big" type="submit">Simpan</button><button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('f').addEventListener('submit',e=>{e.preventDefault();p.nama=$('pf-n').value.trim();p.jaw=$('pf-j').value.trim();p.gred=$('pf-g').value.trim().toUpperCase();p.sek=$('pf-s').value.trim();save();render();close();toast('Profil disimpan')});
+ });
+}
+function allLinks(){
+ open(`<h3>Link Google Drive</h3><p class="sub">Tampal semua link di satu tempat. Biarkan kosong jika belum ada.</p>
+ <form id="f">${E.filter(x=>!x.j).map(x=>`<label for="L-${x.k}">${x.n} <span style="color:var(--mut);font-weight:500">· ${x.d}</span></label><input type="url" id="L-${x.k}" inputmode="url" value="${esc(S.links[x.k]||'')}" placeholder="https://drive.google.com/...">`).join('')}
+ <div class="err" id="f-err"></div><div class="acts"><button class="btn lime big" type="submit">Simpan semua</button><button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('f').addEventListener('submit',e=>{e.preventDefault();
+   const bad=E.filter(x=>!x.j).filter(x=>{const u=$('L-'+x.k).value.trim();return u&&!okUrl(u)});
+   if(bad.length){$('f-err').textContent='Semak link: '+bad.map(x=>x.n).join(', ')+'. Mesti bermula dengan https://';return}
+   E.filter(x=>!x.j).forEach(x=>{const u=$('L-'+x.k).value.trim();u?S.links[x.k]=u:delete S.links[x.k]});save();render();close();toast('Link disimpan')});
+ });
+}
+function editSlot(id){
+ const s=S.slot.find(x=>x.id==id)||{hari:hp,mula:'',tamat:'',sub:'',kel:''};
+ open(`<h3>${id?'Edit slot':'Tambah slot'}</h3><p class="sub">Satu waktu mengajar dalam jadual.</p>
+ <form id="f"><label for="s-h">Hari</label><select id="s-h">${SEK().map(d=>`<option value="${d}" ${d==s.hari?'selected':''}>${HARI[d]}</option>`).join('')}</select>
+ <div class="two"><div><label for="s-m">Mula</label><input type="time" id="s-m" value="${esc(s.mula)}"></div><div><label for="s-t">Tamat</label><input type="time" id="s-t" value="${esc(s.tamat)}"></div></div>
+ <label for="s-s">Subjek</label><input type="text" id="s-s" list="dl-sub" value="${esc(s.sub)}" placeholder="Matematik">
+ <label for="s-k">Kelas</label><input type="text" id="s-k" list="dl-kel" value="${esc(s.kel)}" placeholder="1 Bestari">
+ <datalist id="dl-kel">${S.kelas.map(c=>`<option value="${esc(c.nama)}">`).join('')}</datalist><datalist id="dl-sub">${[...new Set(S.kelas.map(c=>c.sub).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+ <div class="err" id="f-err"></div>
+ <div class="acts"><button class="btn lime big" type="submit">Simpan</button>${id?'<button class="btn red big" type="button" id="s-del">Padam slot</button>':''}<button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('f').addEventListener('submit',e=>{e.preventDefault();
+   const d={hari:+$('s-h').value,mula:$('s-m').value,tamat:$('s-t').value,sub:$('s-s').value.trim(),kel:$('s-k').value.trim()},er=$('f-err');
+   if(!d.mula||!d.tamat){er.textContent='Isi masa mula dan tamat.';return}
+   if(mn(d.tamat)<=mn(d.mula)){er.textContent='Masa tamat mesti selepas masa mula.';return}
+   if(!d.sub||!d.kel){er.textContent='Isi subjek dan kelas.';return}
+   const t=S.slot.find(x=>x.id!=id&&x.hari==d.hari&&mn(d.mula)<mn(x.tamat)&&mn(x.mula)<mn(d.tamat));
+   if(t){er.textContent=`Bertindih dengan ${t.sub} (${t.kel}) ${jam(t.mula)} hingga ${jam(t.tamat)}.`;return}
+   if(id)Object.assign(S.slot.find(x=>x.id==id),d);else S.slot.push({id:Date.now(),...d});
+   hp=d.hari;save();render();close();toast(id?'Slot dikemas kini':'Slot ditambah')});
+  $('s-del')?.addEventListener('click',()=>{S.slot=S.slot.filter(x=>x.id!=id);save();render();close();toast('Slot dipadam')});
+ });
+}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Tak dapat salin. Salin secara manual.')}}
+function copyLinks(){
+ const p=S.prof;
+ const t=`Fail PdP ${p.nama||''}${p.sek?' ('+p.sek+')':''}\n\n`+E.map(x=>`${x.n}: ${x.j?S.slot.length+' slot dalam app':S.links[x.k]||'belum ada'}`).join('\n')+(S.kelas.length?'\n\nKelas:\n'+S.kelas.map(c=>`${c.nama} (${c.sub||'-'}): ${c.link||'belum ada'}`).join('\n'):'');
+ open(`<h3>Senarai link</h3><p class="sub">Salin dan hantar melalui WhatsApp atau e-mel.</p><pre style="white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px;font:13px/1.6 inherit;margin:0">${esc(t)}</pre>
+ <div class="acts"><button class="btn lime big" id="c-go">${ico('copy')}Salin</button><button class="btn ghost big" data-close>Tutup</button></div>`,()=>$('c-go').addEventListener('click',()=>copyText(t,'Senarai link disalin')));
+}
+function backup(){
+ const t=JSON.stringify({...S,demo:false});
+ open(`<h3>Sandaran data</h3><p class="sub">Salin kod ini dan simpan (contoh dalam WhatsApp sendiri). Untuk pulih di telefon lain, tampal kod di bawah.</p>
+ <button class="btn dark big" id="b-copy">${ico('copy')}Salin kod sandaran</button>
+ <form id="f"><label for="b-in">Tampal kod sandaran</label><input type="text" id="b-in" placeholder='{"prof":...}'><div class="err" id="f-err"></div>
+ <div class="acts"><button class="btn lime big" type="submit">Pulihkan</button><button class="btn ghost big" type="button" data-close>Batal</button></div></form>`,()=>{
+  $('b-copy').addEventListener('click',()=>copyText(t,'Kod sandaran disalin'));
+  $('f').addEventListener('submit',e=>{e.preventDefault();
+   try{const d=JSON.parse($('b-in').value);if(!d.prof||!d.links||!Array.isArray(d.kelas))throw 0;if(!Array.isArray(d.slot))d.slot=[];S={...EMPTY,...d,demo:false};save();render();close();toast('Data dipulihkan')}
+   catch(_){$('f-err').textContent='Kod tak sah. Pastikan disalin penuh.'}});
+ });
+}
+function reset(){
+ open(`<h3>Padam semua data?</h3><p class="sub">Profil, link dan senarai kelas dalam telefon ini akan hilang. Fail dalam Google Drive tidak terjejas.</p>
+ <div class="acts"><button class="btn red big" id="r-go">Ya, padam semua</button><button class="btn ghost big" data-close>Batal</button></div>`,()=>$('r-go').addEventListener('click',()=>{S={...structuredClone(EMPTY),tema:S.tema};save();render();close();toast('Data dipadam')}));
+}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-edit],[data-kedit],[data-sedit],[data-hp],[data-w],[data-tema],[data-goj],[data-pf],[data-kf],[data-go]');if(!b)return;
+ if(b.hasAttribute('data-goj')){e.preventDefault();location.hash='perancangan';setTimeout(()=>$('jadual').scrollIntoView({behavior:'smooth'}),60);return}
+ if(b.dataset.sedit){editSlot(+b.dataset.sedit);return}
+ if(b.dataset.tema){S.tema=b.dataset.tema;save();render();toast('Warna '+b.textContent.trim()+' dipilih');return}
+ if(b.dataset.hp){hp=+b.dataset.hp;render();return}
+ if(b.dataset.w){S.minggu=b.dataset.w;save();render();toast(S.minggu=='ahd'?'Minggu sekolah: Ahad hingga Khamis':'Minggu sekolah: Isnin hingga Jumaat');return}
+ if(b.dataset.edit)editLink(b.dataset.edit);
+ else if(b.dataset.kedit)editKelas(+b.dataset.kedit);
+ else if(b.dataset.pf){pf=b.dataset.pf;render()}
+ else if(b.dataset.kf){kf=b.dataset.kf;render()}
+ else({'profil-edit':editProf,links:allLinks,copy:copyLinks,backup,reset})[b.dataset.go]();
+});
+$('k-add').addEventListener('click',()=>editKelas(0));
+$('j-add').addEventListener('click',()=>editSlot(0));
+$('pr-edit').addEventListener('click',editProf);
+$('demo-clear').addEventListener('click',()=>{S=structuredClone(EMPTY);save();render();toast('App kosong. Mula isi profil.')});
+$('pr-foto').addEventListener('click',()=>$('pr-file').click());
+$('pr-file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const s=256,c=document.createElement('canvas');c.width=c.height=s;const m=Math.min(img.width,img.height);
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);S.prof.foto=c.toDataURL('image/jpeg',.85);save();render();toast('Foto ditukar');URL.revokeObjectURL(img.src)};
+ img.onerror=()=>toast('Fail gambar tak dapat dibaca');img.src=URL.createObjectURL(f);e.target.value='';
+});
+
+render();route();
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
